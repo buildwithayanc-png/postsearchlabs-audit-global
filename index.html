@@ -1114,6 +1114,16 @@ var CONFIG = {
   form.addEventListener("input", refreshTicks);
   form.addEventListener("change", refreshTicks);
 
+  // Arriving from the main website with the site already typed: fill it in and go to the form.
+  var siteFromLink = clean(params.get("site"), 300);
+  if (siteFromLink && checks.website(siteFromLink)) {
+    form.website.value = siteFromLink; refreshTicks();
+    var jumpToForm = function () { window.scrollTo({ top: $("#formCard").getBoundingClientRect().top + scrollY - 80, behavior: "instant" }); };
+    if (document.readyState === "complete") jumpToForm(); else addEventListener("load", jumpToForm);
+    params.delete("site");
+    try { history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params.toString() : "") + location.hash); } catch (e) {}
+  }
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (form.company_fax.value) return; // bot
