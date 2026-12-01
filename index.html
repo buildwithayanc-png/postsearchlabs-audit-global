@@ -202,6 +202,10 @@ section{padding:80px 0}
 .pay .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pay b .upi{font:italic 800 12.5px/1 var(--body);color:#5f6368;letter-spacing:.02em}
 .legal{margin-top:12px;color:var(--muted);font-size:12.5px;text-align:center}
+.paystep{display:none;outline:none}
+.paystep.is-on{display:block}
+.paystep__box{min-height:104px;margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.linkbtn{padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--ink,#0a0a0a);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .done{display:none;text-align:center;padding:12px 0}
 .done.is-on{display:block}
 .done .ico{display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--ok-bg);color:var(--ok)}
@@ -439,7 +443,7 @@ section{padding:80px 0}
     <a class="brand" href="https://postsearchlabs.com/?utm_source=audit_lp_global&amp;utm_medium=logo" aria-label="PostSearchLabs: go to the main website">
       <img src="favicon.svg?v=3" alt="" width="26" height="26"><b class="wm">PostSearch<span>Labs</span></b>
     </a>
-    <a class="btn btn--sm" href="#order" data-cta="header">Get audit · $99</a>
+    <a class="btn btn--sm" href="#order" data-cta="header">Book audit · $99</a>
   </div>
   <span class="top__bar" id="topBar" aria-hidden="true"></span>
 </header>
@@ -448,13 +452,13 @@ section{padding:80px 0}
   <!-- HERO: headline, video, CTA. On phones the video is on the first screen. -->
   <section class="hero">
     <div class="wrap">
-      <span class="kicker">For SaaS and AI startup founders · $99 AI audit</span>
+      <span class="kicker">For SaaS and AI startup founders · Watch first, then book your $99 AI audit</span>
       <h1>Customers ask ChatGPT what to buy. <span class="hl">Does it name you?</span></h1>
 
       <div class="video" id="video" aria-label="Video: how AI decides which startups to recommend"></div>
 
       <div class="hero__cta">
-        <a class="btn btn--accent" href="#order" data-cta="hero">Get my $99 AI audit <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--accent" href="#order" data-cta="hero">Book my $99 AI audit <span class="arr" aria-hidden="true">→</span></a>
         <ul class="trust">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Report in 48 hours</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Checked by a human</li>
@@ -606,7 +610,7 @@ section{padding:80px 0}
       </div>
       <div class="steps">
         <div class="step"><span class="t">60 sec</span><h3>Fill the short form</h3><p>Your website, name and work email. That's all we need to start.</p></div>
-        <div class="step"><span class="t">30 sec</span><h3>Pay $99 securely</h3><p>By card, on a secure checkout page. One payment, in US dollars.</p></div>
+        <div class="step"><span class="t">30 sec</span><h3>Pay $99 securely</h3><p>With PayPal or any major card, right on this page. One payment, in US dollars.</p></div>
         <div class="step"><span class="t">48 hrs</span><h3>Get your audit</h3><p>Your report lands in your inbox, followed by a short walkthrough call at a time that suits your time zone.</p></div>
       </div>
     </div>
@@ -635,7 +639,7 @@ section{padding:80px 0}
 
       <div class="form" id="formCard">
         <form id="orderForm" novalidate onsubmit="return false">
-          <h3>Start your $99 audit</h3>
+          <h3>Book your $99 AI audit</h3>
           <p class="sub">Takes about a minute. No logins or passwords needed.</p>
           <div class="progress" aria-hidden="true"><span class="on">1. Your details</span><span>2. Pay $99</span><span>3. Report in 48h</span></div>
 
@@ -681,9 +685,18 @@ section{padding:80px 0}
           <p class="pay"><span class="pay-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span>
             <b title="Visa"><svg viewBox="0 0 24 9" style="height:11px" aria-hidden="true"><use href="#i-visa"/></svg><span class="sr">Visa</span></b>
             <b title="Mastercard"><svg viewBox="0 0 26 16" style="height:15px" aria-hidden="true"><use href="#i-mastercard"/></svg><span class="sr">Mastercard</span></b>
+            <b>PayPal</b>
             <b>All major cards</b></p>
           <p class="legal">By continuing, you agree to our <a href="https://postsearchlabs.com/terms" target="_blank" rel="noopener">Terms</a>, <a href="https://postsearchlabs.com/privacy" target="_blank" rel="noopener">Privacy policy</a> and <a href="https://postsearchlabs.com/refund" target="_blank" rel="noopener">Refund policy</a>. We use your details only to deliver your audit.</p>
         </form>
+
+        <div class="paystep" id="payStep" tabindex="-1">
+          <h3>Last step: pay $99 to book your audit</h3>
+          <p class="sub" id="payStepText">Your details are saved.</p>
+          <div class="paystep__box" id="paypalBox"></div>
+          <p class="err" id="payErr" role="alert"></p>
+          <p class="legal">Secure payment by PayPal or card, in US dollars. Can't pay right now? <button type="button" class="linkbtn" id="payLater">Email me the payment link instead</button></p>
+        </div>
 
         <div class="done" id="doneSaved" role="status">
           <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -733,11 +746,11 @@ section{padding:80px 0}
         <details><summary>I'm not a SaaS company. Is this still useful?</summary><p>If a customer could ask an AI to recommend a product or service like yours, yes. It's most useful for software, AI and tech startups, but any business that competes on being recommended can learn a lot from it.</p></details>
         <details><summary>Do you need access to my website or any logins?</summary><p>No. We only need your website address. We check the AI engines from the outside, the same way your customers do.</p></details>
         <details><summary>Do you work with companies outside the US?</summary><p>Yes. We work with startups worldwide, and the audit is written in English. Tell us what you sell and who buys it, and we use the questions your buyers actually ask.</p></details>
-        <details><summary>How do I pay?</summary><p>By card, through a secure checkout page, in US dollars. It's a single $99 payment with nothing recurring.</p></details>
+        <details><summary>How do I pay?</summary><p>With PayPal or a debit or credit card, right on this page, in US dollars. You don't need a PayPal account to pay by card. It's a single $99 payment with nothing recurring.</p></details>
         <details><summary>When will I get it, and in what format?</summary><p>Within 48 hours of payment, as a report by email, followed by a short walkthrough call with our team, scheduled for your time zone.</p></details>
         <details><summary>Is there a catch at $99?</summary><p>No. It's one payment of $99, with no subscription and no auto-renew. If you want help fixing what we find, we'll tell you how we can help, but there's no pressure and the report is yours either way.</p></details>
         <details><summary>Can you guarantee AI will recommend me?</summary><p>No, and be careful of anyone who does. AI answers change from one run to the next and no one controls them. What we can do is show you exactly where you stand and what is most likely to improve your chances.</p></details>
-        <details><summary>What if my payment fails?</summary><p>Your details are saved as soon as you submit the form. If the payment doesn't go through, we'll email you a fresh link.</p></details>
+        <details><summary>What if my payment fails?</summary><p>Your details are saved as soon as you submit the form. If the payment doesn't go through, you are not charged; you can try again or ask us to email you a payment link.</p></details>
         <details><summary>Is my data safe?</summary><p>Yes. We use your details only to prepare and deliver your audit, and we never sell or share them. Read our <a href="https://postsearchlabs.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p></details>
       </div>
     </div>
@@ -748,7 +761,7 @@ section{padding:80px 0}
     <div class="wrap">
       <h2>Every day you're not in the answer, a competitor is.</h2>
       <p>Find out where you stand in 48 hours, for a single $99 payment.</p>
-      <a class="btn btn--accent" href="#order" data-cta="band">Get my $99 AI audit <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn--accent" href="#order" data-cta="band">Book my $99 AI audit <span class="arr" aria-hidden="true">→</span></a>
       <ul class="trust">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Report in 48 hours</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>One-time $99</li>
@@ -764,7 +777,7 @@ section{padding:80px 0}
       <div class="foot__about">
         <a class="brand" href="https://postsearchlabs.com/?utm_source=audit_lp_global&amp;utm_medium=footer"><img src="favicon.svg?v=3" alt="" width="26" height="26"><b class="wm">PostSearch<span>Labs</span></b></a>
         <p>We help startups get recommended by ChatGPT, Gemini, Perplexity, Claude and Google AI.</p>
-        <a class="btn btn--accent btn--sm" href="#order" data-cta="footer">Get my $99 audit <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--accent btn--sm" href="#order" data-cta="footer">Book my $99 audit <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div>
         <h4>Company</h4>
@@ -800,7 +813,7 @@ section{padding:80px 0}
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="sticky__t"><b>$99</b><span>One-time · report in 48 hrs</span></div><a class="btn btn--accent" href="#order" data-cta="sticky">Get my AI audit <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="sticky" id="sticky"><div class="sticky__t"><b>$99</b><span>One-time · report in 48 hrs</span></div><a class="btn btn--accent" href="#order" data-cta="sticky">Book my AI audit <span class="arr" aria-hidden="true">→</span></a></div>
 
 <script>
 /* =====================================================================
@@ -813,9 +826,15 @@ var CONFIG = {
   VIDEO_POSTER: "",
   VIDEO_LENGTH: "4 min",
 
-  // Your $99 payment link (for example a Razorpay international Payment Page, PayPal, Lemon Squeezy or Paddle).
-  // In the gateway, set the "redirect after payment" URL to this page's address with ?paid=1 at the end.
-  // While this is empty, the form still saves the order and tells the visitor you'll email the payment link.
+  // PayPal. After the form, the visitor pays $99 with PayPal or a card right on this page.
+  // The Client ID is public and safe to show. The Secret is only in Vercel (project psl-ai-check),
+  // and that service (PAY_URL) sets the $99 price and confirms each payment with PayPal.
+  // If PayPal cannot load, the order is still saved and the page says you'll email the payment link.
+  PAYPAL_CLIENT_ID: "BAACyN6TwP-L806Q3nOXsbrtAhfMUaSzkykNaZQvzsJIhxITOwE6vyAlyTbArLu2jhS1d3sYcmuJ-BRidI",
+  PAY_URL: "https://psl-ai-check.vercel.app/api/paypal",
+
+  // Only used if PAYPAL_CLIENT_ID is empty: a payment link on another gateway. Set that gateway's
+  // "redirect after payment" URL to this page's address with ?paid=1 at the end.
   PAYMENT_URL: "",
 
   // Ad tracking. Leave empty to switch off.
@@ -1095,7 +1114,11 @@ var CONFIG = {
     if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
     return false;
   }
-  function show(id) { form.style.display = "none"; $("#doneSaved").classList.remove("is-on"); $(id).classList.add("is-on"); }
+  function show(id) {
+    form.style.display = "none";
+    ["#payStep", "#doneSaved", "#donePaid"].forEach(function (x) { $(x).classList.remove("is-on"); });
+    $(id).classList.add("is-on");
+  }
 
   // A green tick as each field becomes valid; the button pulses once everything is ready.
   var checks = {
@@ -1155,7 +1178,9 @@ var CONFIG = {
     }).then(function (res) {
       if (!res.ok) throw new Error("Status " + res.status);
       leadSaved();
-      if (CONFIG.PAYMENT_URL) {
+      if (CONFIG.PAYPAL_CLIENT_ID) {
+        startPayPal(data);
+      } else if (CONFIG.PAYMENT_URL) {
         track("InitiateCheckout", { value: CONFIG.PRICE, currency: "USD" });
         label.textContent = "Opening secure checkout…";
         setTimeout(function () { location.href = CONFIG.PAYMENT_URL; }, 400);
@@ -1170,6 +1195,63 @@ var CONFIG = {
     });
   });
 
+  /* ---------- Pay with PayPal, inside the form card ---------- */
+  function emailLinkInstead(data) {
+    $("#doneSavedText").textContent = "Thanks, " + data.full_name.split(" ")[0] + ". We'll email your secure $99 payment link to " + data.email + " shortly.";
+    show("#doneSaved");
+    scrollToCard();
+  }
+  var paypalSdk = null;
+  function loadPayPal() {
+    if (window.paypal && window.paypal.Buttons) return Promise.resolve();
+    if (paypalSdk) return paypalSdk;
+    paypalSdk = new Promise(function (resolve, reject) {
+      var sc = document.createElement("script");
+      sc.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(CONFIG.PAYPAL_CLIENT_ID) + "&currency=USD&intent=capture&components=buttons";
+      sc.async = true;
+      sc.onload = function () { (window.paypal && window.paypal.Buttons) ? resolve() : reject(new Error("paypal sdk")); };
+      sc.onerror = function () { paypalSdk = null; reject(new Error("paypal sdk")); };
+      document.head.appendChild(sc);
+    });
+    return paypalSdk;
+  }
+  function payPost(body) {
+    return fetch(CONFIG.PAY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (res) { return res.json(); });
+  }
+  function startPayPal(data) {
+    var payErr = $("#payErr"), boxEl = $("#paypalBox");
+    boxEl.textContent = ""; payErr.textContent = "";
+    $("#payLater").onclick = function () { emailLinkInstead(data); };
+    $("#payStepText").textContent = "Thanks, " + data.full_name.split(" ")[0] + ". Your details are saved. Your audit starts as soon as you pay, and the report reaches " + data.email + " within 48 hours.";
+    loadPayPal().then(function () {
+      show("#payStep"); scrollToCard();
+      track("InitiateCheckout", { value: CONFIG.PRICE, currency: "USD" });
+      return window.paypal.Buttons({
+        style: { layout: "vertical", shape: "pill", label: "pay", height: 48 },
+        createOrder: function () {
+          payErr.textContent = "";
+          return payPost({ action: "create", email: data.email, website: data.website.replace(/^https?:\/\//i, "") }).then(function (r) {
+            if (!r.ok) throw new Error(r.error || "create");
+            return r.id;
+          });
+        },
+        onApprove: function (approved) {
+          return payPost({ action: "capture", id: approved.orderID }).then(function (r) {
+            if (!r.ok) throw new Error(r.error || "capture");
+            paid();
+          });
+        },
+        onError: function () {
+          payErr.textContent = "The payment didn't go through and you have not been charged. Please try again, or ask us to email you the payment link.";
+        }
+      }).render(boxEl);
+    }).catch(function () {
+      // PayPal could not load (blocked or offline). The order is saved, so we email the link.
+      emailLinkInstead(data);
+    });
+  }
+
   function leadSaved() {
     if (store.get("psl_lpg_ordered")) return;
     store.set("psl_lpg_ordered", "1");
@@ -1182,7 +1264,7 @@ var CONFIG = {
   }
 
 
-  if (params.get("paid") === "1") {
+  if (params.get("paid") === "1" && !CONFIG.PAYPAL_CLIENT_ID) {
     if (document.readyState === "complete") paid(); else addEventListener("load", paid);
   }
 })();
